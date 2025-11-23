@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Caravana - Gestión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Restaurante Caravana</h1>
+        <nav>
+            <button id="nav-inventory">Inventario</button>
+            <button id="nav-orders">Pedidos y Comandas</button>
+            <button id="nav-reports">Reportes</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Módulo 1: Registro de productos e inventario -->
+        <section id="inventory" class="active-section">
+            <h2>Gestión de Inventario</h2>
+            <div class="form-container">
+                <input type="text" id="prodName" placeholder="Nombre del Producto">
+                <input type="text" id="prodCategory" placeholder="Categoría">
+                <input type="number" id="prodPrice" placeholder="Precio (S/)">
+                <input type="number" id="prodStock" placeholder="Stock Inicial">
+                <button id="btn-add-product">Registrar Producto</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTable">
+                    <!-- Productos se cargan aquí -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Módulo 2: Gestión de pedidos y comandas -->
+        <section id="orders" class="hidden-section">
+            <h2>Nueva Comanda</h2>
+            <div class="order-layout">
+                <div class="order-controls">
+                    <select id="orderProductSelect">
+                        <option value="">Seleccione un producto</option>
+                    </select>
+                    <div class="quantity-controls">
+                        <button id="btn-decrease-qty">-</button>
+                        <span id="orderQtyDisplay">1</span>
+                        <button id="btn-increase-qty">+</button>
+                    </div>
+                    <button id="btn-add-to-order">Agregar a la Orden</button>
+                </div>
+                
+                <div class="order-summary">
+                    <h3>Detalle del Pedido</h3>
+                    <ul id="orderList">
+                        <!-- Items del pedido actual -->
+                    </ul>
+                    <div class="total-display">
+                        Subtotal: S/ <span id="orderSubtotal">0.00</span><br>
+                        IGV (18%): S/ <span id="orderIgv">0.00</span><br>
+                        <strong>Total: S/ <span id="orderTotal">0.00</span></strong>
+                    </div>
+                    <button id="btn-finalize-order" class="btn-finalize">Finalizar Pedido</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 3: Panel básico de reportes diarios -->
+        <section id="reports" class="hidden-section">
+            <h2>Reporte Diario</h2>
+            <div class="stats-cards">
+                <div class="card">
+                    <h3>Ventas Totales Hoy</h3>
+                    <p>S/ <span id="reportTotalSales">0.00</span></p>
+                </div>
+                <div class="card">
+                    <h3>Pedidos Realizados</h3>
+                    <p><span id="reportTotalOrders">0</span></p>
+                </div>
+            </div>
+            <h3>Historial de Ventas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Total</th>
+                        <th>Items</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTable">
+                    <!-- Ventas se cargan aquí -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
